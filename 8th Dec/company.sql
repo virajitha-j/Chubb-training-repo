@@ -10,7 +10,7 @@ create table Departments(
  Manager varchar(100)
 )
 
-create table Employees(
+create table Employees (
  EmployeeID int primary key identity(1,1),
  EmployeeName varchar(100) not null,
  Salary decimal(10,2),
