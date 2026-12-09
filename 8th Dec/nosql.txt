@@ -1,0 +1,671 @@
+db.employees.insertOne({})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b17c8eea2da2d5512105de5')
+}
+db.employees.insertOne({employeeId:101,name:"Rahul",department:"IT",salary:65000,city:"Hyderabad",skills:["C#","SQL"]})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b17c936a2da2d5512105de6')
+}
+db.employees.find()
+{
+  _id: ObjectId('6b17c8eea2da2d5512105de5')
+}
+{
+  _id: ObjectId('6b17c936a2da2d5512105de6'),
+  employeeId: 101,
+  name: 'Rahul',
+  department: 'IT',
+  salary: 65000,
+  city: 'Hyderabad',
+  skills: [
+    'C#',
+    'SQL'
+  ]
+}
+db.employees.insertMany([
+    {
+        employeeId: 102,
+        name: "Priya",
+        department: "HR",
+        salary: 45000,
+        city: "Mumbai",
+        skills: ["Recruitment", "Excel"]
+    },
+    {
+        employeeId: 103,
+        name: "Arjun",
+        department: "IT",
+        salary: 85000,
+        city: "Hyderabad",
+        skills: ["Java", "MongoDB"]
+    },
+    {
+        employeeId: 104,
+        name: "Sneha",
+        department: "Finance",
+        salary: 55000,
+        city: "Delhi",
+        skills: ["Accounting", "Excel"]
+    },
+    {
+        employeeId: 105,
+        name: "David",
+        department: "Sales",
+        salary: 40000,
+        city: "Bangalore",
+        skills: ["Marketing", "CRM"]
+    },
+    {
+        employeeId: 106,
+        name: "Neha",
+        department: "IT",
+        salary: 75000,
+        city: "Bangalore",
+        skills: ["Python", "SQL"]
+    },
+    {
+        employeeId: 107,
+        name: "Amit",
+        department: "Finance",
+        salary: 60000,
+        city: "Mumbai",
+        skills: ["Accounting", "SQL"]
+    },
+    {
+        employeeId: 108,
+        name: "Sara",
+        department: "HR",
+        salary: 48000,
+        city: "Hyderabad",
+        skills: ["Recruitment", "Communication"]
+    }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b17cab9a2da2d5512105de7'),
+    '1': ObjectId('6b17cab9a2da2d5512105de8'),
+    '2': ObjectId('6b17cab9a2da2d5512105de9'),
+    '3': ObjectId('6b17cab9a2da2d5512105dea'),
+    '4': ObjectId('6b17cab9a2da2d5512105deb'),
+    '5': ObjectId('6b17cab9a2da2d5512105dec'),
+    '6': ObjectId('6b17cab9a2da2d5512105ded')
+  }
+}
+db.employees.find()
+{
+  _id: ObjectId('6b17c8eea2da2d5512105de5')
+}
+{
+  _id: ObjectId('6b17c936a2da2d5512105de6'),
+  employeeId: 101,
+  name: 'Rahul',
+  department: 'IT',
+  salary: 65000,
+  city: 'Hyderabad',
+  skills: [
+    'C#',
+    'SQL'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105de7'),
+  employeeId: 102,
+  name: 'Priya',
+  department: 'HR',
+  salary: 45000,
+  city: 'Mumbai',
+  skills: [
+    'Recruitment',
+    'Excel'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105de8'),
+  employeeId: 103,
+  name: 'Arjun',
+  department: 'IT',
+  salary: 85000,
+  city: 'Hyderabad',
+  skills: [
+    'Java',
+    'MongoDB'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105de9'),
+  employeeId: 104,
+  name: 'Sneha',
+  department: 'Finance',
+  salary: 55000,
+  city: 'Delhi',
+  skills: [
+    'Accounting',
+    'Excel'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105dea'),
+  employeeId: 105,
+  name: 'David',
+  department: 'Sales',
+  salary: 40000,
+  city: 'Bangalore',
+  skills: [
+    'Marketing',
+    'CRM'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105deb'),
+  employeeId: 106,
+  name: 'Neha',
+  department: 'IT',
+  salary: 75000,
+  city: 'Bangalore',
+  skills: [
+    'Python',
+    'SQL'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105dec'),
+  employeeId: 107,
+  name: 'Amit',
+  department: 'Finance',
+  salary: 60000,
+  city: 'Mumbai',
+  skills: [
+    'Accounting',
+    'SQL'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105ded'),
+  employeeId: 108,
+  name: 'Sara',
+  department: 'HR',
+  salary: 48000,
+  city: 'Hyderabad',
+  skills: [
+    'Recruitment',
+    'Communication'
+  ]
+}
+db.employees.findOne({employeeId:103})
+{
+  _id: ObjectId('6b17cab9a2da2d5512105de8'),
+  employeeId: 103,
+  name: 'Arjun',
+  department: 'IT',
+  salary: 85000,
+  city: 'Hyderabad',
+  skills: [
+    'Java',
+    'MongoDB'
+  ]
+}
+db.employees.find({department:"IT"})
+{
+  _id: ObjectId('6b17c936a2da2d5512105de6'),
+  employeeId: 101,
+  name: 'Rahul',
+  department: 'IT',
+  salary: 65000,
+  city: 'Hyderabad',
+  skills: [
+    'C#',
+    'SQL'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105de8'),
+  employeeId: 103,
+  name: 'Arjun',
+  department: 'IT',
+  salary: 85000,
+  city: 'Hyderabad',
+  skills: [
+    'Java',
+    'MongoDB'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105deb'),
+  employeeId: 106,
+  name: 'Neha',
+  department: 'IT',
+  salary: 75000,
+  city: 'Bangalore',
+  skills: [
+    'Python',
+    'SQL'
+  ]
+}
+db.employees.find({ salary :{$gt :60000}})
+{
+  _id: ObjectId('6b17c936a2da2d5512105de6'),
+  employeeId: 101,
+  name: 'Rahul',
+  department: 'IT',
+  salary: 65000,
+  city: 'Hyderabad',
+  skills: [
+    'C#',
+    'SQL'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105de8'),
+  employeeId: 103,
+  name: 'Arjun',
+  department: 'IT',
+  salary: 85000,
+  city: 'Hyderabad',
+  skills: [
+    'Java',
+    'MongoDB'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105deb'),
+  employeeId: 106,
+  name: 'Neha',
+  department: 'IT',
+  salary: 75000,
+  city: 'Bangalore',
+  skills: [
+    'Python',
+    'SQL'
+  ]
+}
+db.employees.find({ salary :{$gte :45000}})
+{
+  _id: ObjectId('6b17c936a2da2d5512105de6'),
+  employeeId: 101,
+  name: 'Rahul',
+  department: 'IT',
+  salary: 65000,
+  city: 'Hyderabad',
+  skills: [
+    'C#',
+    'SQL'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105de7'),
+  employeeId: 102,
+  name: 'Priya',
+  department: 'HR',
+  salary: 45000,
+  city: 'Mumbai',
+  skills: [
+    'Recruitment',
+    'Excel'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105de8'),
+  employeeId: 103,
+  name: 'Arjun',
+  department: 'IT',
+  salary: 85000,
+  city: 'Hyderabad',
+  skills: [
+    'Java',
+    'MongoDB'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105de9'),
+  employeeId: 104,
+  name: 'Sneha',
+  department: 'Finance',
+  salary: 55000,
+  city: 'Delhi',
+  skills: [
+    'Accounting',
+    'Excel'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105deb'),
+  employeeId: 106,
+  name: 'Neha',
+  department: 'IT',
+  salary: 75000,
+  city: 'Bangalore',
+  skills: [
+    'Python',
+    'SQL'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105dec'),
+  employeeId: 107,
+  name: 'Amit',
+  department: 'Finance',
+  salary: 60000,
+  city: 'Mumbai',
+  skills: [
+    'Accounting',
+    'SQL'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105ded'),
+  employeeId: 108,
+  name: 'Sara',
+  department: 'HR',
+  salary: 48000,
+  city: 'Hyderabad',
+  skills: [
+    'Recruitment',
+    'Communication'
+  ]
+}
+db.employees.find({$or :[{departmen:"IT"},{department: "Finance"}]})
+{
+  _id: ObjectId('6b17cab9a2da2d5512105de9'),
+  employeeId: 104,
+  name: 'Sneha',
+  department: 'Finance',
+  salary: 55000,
+  city: 'Delhi',
+  skills: [
+    'Accounting',
+    'Excel'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105dec'),
+  employeeId: 107,
+  name: 'Amit',
+  department: 'Finance',
+  salary: 60000,
+  city: 'Mumbai',
+  skills: [
+    'Accounting',
+    'SQL'
+  ]
+}
+db.employees.find( {},	)
+{
+  _id: ObjectId('6b17c8eea2da2d5512105de5')
+}
+{
+  _id: ObjectId('6b17c936a2da2d5512105de6'),
+  employeeId: 101,
+  name: 'Rahul',
+  department: 'IT',
+  salary: 65000,
+  city: 'Hyderabad',
+  skills: [
+    'C#',
+    'SQL'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105de7'),
+  employeeId: 102,
+  name: 'Priya',
+  department: 'HR',
+  salary: 45000,
+  city: 'Mumbai',
+  skills: [
+    'Recruitment',
+    'Excel'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105de8'),
+  employeeId: 103,
+  name: 'Arjun',
+  department: 'IT',
+  salary: 85000,
+  city: 'Hyderabad',
+  skills: [
+    'Java',
+    'MongoDB'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105de9'),
+  employeeId: 104,
+  name: 'Sneha',
+  department: 'Finance',
+  salary: 55000,
+  city: 'Delhi',
+  skills: [
+    'Accounting',
+    'Excel'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105dea'),
+  employeeId: 105,
+  name: 'David',
+  department: 'Sales',
+  salary: 40000,
+  city: 'Bangalore',
+  skills: [
+    'Marketing',
+    'CRM'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105deb'),
+  employeeId: 106,
+  name: 'Neha',
+  department: 'IT',
+  salary: 75000,
+  city: 'Bangalore',
+  skills: [
+    'Python',
+    'SQL'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105dec'),
+  employeeId: 107,
+  name: 'Amit',
+  department: 'Finance',
+  salary: 60000,
+  city: 'Mumbai',
+  skills: [
+    'Accounting',
+    'SQL'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105ded'),
+  employeeId: 108,
+  name: 'Sara',
+  department: 'HR',
+  salary: 48000,
+  city: 'Hyderabad',
+  skills: [
+    'Recruitment',
+    'Communication'
+  ]
+}
+db.employees.find( {},	{name:1,salary:1,_id:0})
+{}
+{
+  name: 'Rahul',
+  salary: 65000
+}
+{
+  name: 'Priya',
+  salary: 45000
+}
+{
+  name: 'Arjun',
+  salary: 85000
+}
+{
+  name: 'Sneha',
+  salary: 55000
+}
+{
+  name: 'David',
+  salary: 40000
+}
+{
+  name: 'Neha',
+  salary: 75000
+}
+{
+  name: 'Amit',
+  salary: 60000
+}
+{
+  name: 'Sara',
+  salary: 48000
+}
+db.employees.find().sort({salary:-1})
+{
+  _id: ObjectId('6b17cab9a2da2d5512105de8'),
+  employeeId: 103,
+  name: 'Arjun',
+  department: 'IT',
+  salary: 85000,
+  city: 'Hyderabad',
+  skills: [
+    'Java',
+    'MongoDB'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105deb'),
+  employeeId: 106,
+  name: 'Neha',
+  department: 'IT',
+  salary: 75000,
+  city: 'Bangalore',
+  skills: [
+    'Python',
+    'SQL'
+  ]
+}
+{
+  _id: ObjectId('6b17c936a2da2d5512105de6'),
+  employeeId: 101,
+  name: 'Rahul',
+  department: 'IT',
+  salary: 65000,
+  city: 'Hyderabad',
+  skills: [
+    'C#',
+    'SQL'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105dec'),
+  employeeId: 107,
+  name: 'Amit',
+  department: 'Finance',
+  salary: 60000,
+  city: 'Mumbai',
+  skills: [
+    'Accounting',
+    'SQL'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105de9'),
+  employeeId: 104,
+  name: 'Sneha',
+  department: 'Finance',
+  salary: 55000,
+  city: 'Delhi',
+  skills: [
+    'Accounting',
+    'Excel'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105ded'),
+  employeeId: 108,
+  name: 'Sara',
+  department: 'HR',
+  salary: 48000,
+  city: 'Hyderabad',
+  skills: [
+    'Recruitment',
+    'Communication'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105de7'),
+  employeeId: 102,
+  name: 'Priya',
+  department: 'HR',
+  salary: 45000,
+  city: 'Mumbai',
+  skills: [
+    'Recruitment',
+    'Excel'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105dea'),
+  employeeId: 105,
+  name: 'David',
+  department: 'Sales',
+  salary: 40000,
+  city: 'Bangalore',
+  skills: [
+    'Marketing',
+    'CRM'
+  ]
+}
+{
+  _id: ObjectId('6b17c8eea2da2d5512105de5')
+}
+db.employees.find().sort({salary:-1}).limit(3)
+{
+  _id: ObjectId('6b17cab9a2da2d5512105de8'),
+  employeeId: 103,
+  name: 'Arjun',
+  department: 'IT',
+  salary: 85000,
+  city: 'Hyderabad',
+  skills: [
+    'Java',
+    'MongoDB'
+  ]
+}
+{
+  _id: ObjectId('6b17cab9a2da2d5512105deb'),
+  employeeId: 106,
+  name: 'Neha',
+  department: 'IT',
+  salary: 75000,
+  city: 'Bangalore',
+  skills: [
+    'Python',
+    'SQL'
+  ]
+}
+{
+  _id: ObjectId('6b17c936a2da2d5512105de6'),
+  employeeId: 101,
+  name: 'Rahul',
+  department: 'IT',
+  salary: 65000,
+  city: 'Hyderabad',
+  skills: [
+    'C#',
+    'SQL'
+  ]
+}
+db.employees.countDocuments()
+9
+db.employees.countDocuments({ department :"IT"})
+3
+employeedb
+
+

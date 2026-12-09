@@ -1,0 +1,45 @@
+// bulk-insert 100,000 sample employee records in IndexDemoDB
+use IndexDemoDB;
+
+let bulkEmployees = [];
+for (let i = 1; i <= 100000; i++) {
+  bulkEmployees.push({
+    employeeId: i,
+    name: "Employee" + i,
+    email: "employee" + i + "@example.com",
+    department: "IT",
+    salary: 35000,
+    city: "Hyderabad"
+  });
+  
+  if (bulkEmployees.length === 1000) {
+    db.employees.insertMany(bulkEmployees);
+    bulkEmployees = [];
+  }
+}
+
+// Check existing indexes
+db.employees.getIndexes();
+
+// Run a standard find query without an index on email
+db.employees.find({
+  email: "employee75000@example.com"
+});
+
+// Inspect the full explain plan for the unindexed query
+db.employees.find({
+  email: "employee75000@example.com"
+}).explain("executionStats");
+
+// Inspect only executionStats (shows stage: 'COLLSCAN' and totalDocsExamined: 100000)
+db.employees.find({
+  email: "employee75000@example.com"
+}).explain("executionStats").executionStats;
+
+// Create an ascending index on the email field
+db.employees.createIndex({ email: 1 });
+
+// Re-run executionStats after indexing 
+db.employees.find({
+  email: "employee75000@example.com"
+}).explain("executionStats").executionStats;
