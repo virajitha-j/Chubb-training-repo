@@ -1,0 +1,89 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.top{
+    text-align: center; 
+    background-color: rgb(70, 179, 156);
+    background: linear-gradient(to right, rgb(135, 157, 153), rgb(123, 201, 175));
+    padding: 20px;
+}
+.topbar{
+    background-color: rgba(0, 0, 0, 0.1);
+    padding: 10px 0;
+}
+.topbar ul{
+    list-style-type: none;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+.topbar ul li{
+    cursor: pointer;
+    padding: 5px 10px;
+    transition: background-color 0.3s;
+}
+.topbar ul li:hover{
+    background-color: rgba(0, 0, 0, 0.2);
+}
+#name{
+    font-size: 24px;
+    font-weight: bold;
+    padding: 20px;
+}
+#role{
+    font-size: 18px;
+    font-weight: normal;
+    padding: 10px;
+}
+#yoe{
+    font-size: 18px;
+    font-weight: normal;
+    padding: 10px;
+}
+.professional-summary {
+    padding: 20px ;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 80%;
+    margin: 0 auto;
+    margin-top: 20px;
+}
+.professional-summary h4,
+.skills h4,
+.experience h4,
+.education h4{
+    margin-bottom: 10px;
+}
+
+.skills{
+    padding: 20px ;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 80%;
+    margin: 0 auto;
+    margin-top: 20px;
+}
+.experience{
+    padding: 20px ;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 80%;
+    margin: 0 auto;
+    margin-top: 20px;
+}
+.education{
+    padding: 20px ;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 80%;
+    margin: 0 auto;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.footer{
+    text-align: center;
+    background-color: rgb(123, 201, 175);
+    padding: 20px;  
+}
