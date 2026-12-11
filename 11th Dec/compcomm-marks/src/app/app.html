@@ -1,0 +1,17 @@
+<h1>Student Marks Management</h1>
+
+<h2>Parent Component - Result Summary</h2>
+
+<p>Student Name: {{ name }}</p>
+<p>Total Marks: {{ totalMarks }}/300</p>
+<p>Percentage: {{ percentage | number:'1.2-2' }}%</p>
+<p>Result: {{ result }}</p>
+
+<hr>
+
+<app-marks
+  [mathematics]="mathematics"
+  [science]="science"
+  [english]="english"
+  (marksChanged)="updateMarks($event)">
+</app-marks>
