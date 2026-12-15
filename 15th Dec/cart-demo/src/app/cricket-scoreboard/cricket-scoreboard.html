@@ -1,0 +1,50 @@
+
+<div class="container">
+
+  <h2>Live Cricket Score</h2>
+
+  <div class="score">
+    {{ total_score }}
+  </div>
+
+  <h3>Total Runs</h3>
+
+  <div class="score-buttons">
+    <button (click)="addOne()">+1</button>
+    <button (click)="addFour()">+4</button>
+    <button (click)="addSix()">+6</button>
+  </div>
+
+  <button class="reset" (click)="resetScore()">
+    Reset Score
+  </button>
+
+  <div class="subscriber">
+
+    <h3>Subscriber 1</h3>
+
+    <p>Score: {{ subscriber1Value }}</p>
+
+    <button (click)="toggleSubscription1()">
+      {{ subscriber1Active ? 'Unsubscribe' : 'Subscribe' }}
+    </button>
+
+    <p>Status: {{ subscriber1Active ? 'Active' : 'Inactive' }}</p>
+
+  </div>
+
+  <div class="subscriber">
+
+    <h3>Subscriber 2</h3>
+
+    <p>Score: {{ subscriber2Value ?? 'Not subscribed' }}</p>
+
+    <button (click)="toggleSubscription2()">
+      {{ subscriber2Active ? 'Unsubscribe' : 'Subscribe' }}
+    </button>
+
+    <p>Status: {{ subscriber2Active ? 'Active' : 'Inactive' }}</p>
+
+  </div>
+
+</div>
