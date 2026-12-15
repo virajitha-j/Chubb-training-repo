@@ -1,0 +1,26 @@
+
+@if (product) {
+
+  <div class="product-details">
+
+    <img [src]="product.image" [alt]="product.name">
+
+    <h2>{{ product.name }}</h2>
+
+    <h3>₹{{ product.price }}</h3>
+
+    <p>{{ product.category }}</p>
+
+    <p>{{ product.description }}</p>
+
+    <p>{{ product.reviews }} reviews</p>
+
+    <button>Add to Cart</button>
+
+  </div>
+
+} @else {
+
+  <h2>Product not found!</h2>
+
+}

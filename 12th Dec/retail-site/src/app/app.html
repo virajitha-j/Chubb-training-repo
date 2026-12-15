@@ -1,0 +1,122 @@
+<h4>Exercise 2: Student Grades</h4>
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Marks</th>
+    <th>Grade</th>
+  </tr>
+  @for (student of students ; track student.name){
+    <tr>
+      <td>{{student.name}}</td>
+      <td>{{student.marks}}</td>
+      <td>
+        @if (student.marks>=90){ A+ }
+        @else if (student.marks>=75){ A }
+        @else if (student.marks>=60){ B}
+        @else if(student.marks>=35){ C }
+        @else{
+          Fail
+        }
+      </td>
+    </tr>
+  }
+</table>
+
+<br><br>
+
+<h4>Exercise 3: Product Stock Status</h4>
+<table>
+ <tr>
+   <th>ID</th>
+   <th>Name</th>
+   <th>stock quantity</th>
+   <th>stock category</th>
+   <th>purchase</th>
+ </tr>
+  @for(product of products;track product.id){
+    <tr>
+    <td>{{product.id}}</td>
+    <td>{{product.name}}</td>
+    <td>{{product.stock}}</td>
+    <td>
+      @if(product.stock>5){
+      In stock
+      }
+      @else if(product.stock>1){
+       Low Stock
+      }
+      @else if(product.stock==0){
+        Out of Stock
+      }
+    </td>
+    <td>
+      <button [disabled]="product.stock==0">Purchase</button>
+    </td>
+    </tr>
+  }
+
+</table>
+
+<br><br>
+
+<h4>Exercise 4: Day of the Week</h4>
+
+@for(d of days; track d){
+  <button (click)="day=d" class="days">{{d}}</button>
+}
+@switch(day){
+  @case (1){
+    <h5>Monday</h5>
+  }
+  @case (2){
+    <h5>Tuesday</h5>
+  }
+  @case (3){
+    <h5>Wednesday</h5>
+  }
+  @case (4){
+    <h5>Thursday</h5>
+  }
+  @case (5){
+    <h5>Friday</h5>
+  }
+  @case (6){
+    <h5>Saturday</h5>
+  }
+  @case (7){
+    <h5>Sunday</h5>
+  }
+  @default{
+    <h5>Invalid Day</h5>
+  }
+}
+<br><br>
+<h4>Exercise 5: City Management</h4>
+
+<button (click)="toggleCities()">
+  {{showCities? 'HideCities': 'Show Cities'}}
+</button>
+
+@if(showCities){
+<table>
+  <tr>
+    <th>S.No</th>
+    <th>City Name</th>
+    <th>Delete city</th>
+  </tr>
+@for(city of cities;track city;let i = $index){
+  <tr>
+  <td>{{i+1}}</td>
+  <td>{{city}}</td>
+  <td>
+    <button (click)="deleteCity(i)">Delete city</button>
+  </td>
+  </tr>
+} @empty {
+    <tr>
+      <td colspan="3">No cities available</td>
+    </tr>
+  }
+</table>
+
+}
