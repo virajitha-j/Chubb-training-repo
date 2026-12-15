@@ -1,0 +1,84 @@
+<h2>Employee Work Experience</h2>
+
+<form [formGroup]="employeeForm"
+      (ngSubmit)="submitForm()">
+
+    <label>Employee Name: </label>
+    <input type="text" formControlName="name">
+
+    <br><br>
+
+    <label>Email: </label>
+    <input type="text" formControlName="email">
+
+    <h3>Experience</h3>
+
+    <div formArrayName="experience">
+
+        @for (ex of experience.controls; track $index) {
+
+            <div [formGroupName]="$index">
+
+                <h4>Experience {{ $index + 1 }}:</h4>
+
+                <button type="button"
+                        (click)="removeExp($index)">
+                    Remove
+                </button>
+
+                <div class="field">
+                    <label>Company Name</label>
+                    <input type="text" formControlName="cname">
+                </div>
+
+                <div class="field">
+                    <label>Designation</label>
+                    <input type="text" formControlName="designation">
+                </div>
+
+                <div class="two-columns">
+
+                    <div class="field">
+                        <label>Years of Experience</label>
+                        <input type="number" formControlName="yoe">
+                    </div>
+
+                    <div class="field">
+                        <label>Previous Salary</label>
+                        <input type="number" formControlName="prev_sal">
+                    </div>
+
+                </div>
+
+            </div>
+
+        } @empty {
+            <p>No experience added.</p>
+        }
+
+    </div>
+
+    <button type="button" (click)="addExp()">
+        Add Experience
+    </button>
+
+    <br><br>
+
+    <div>
+        <span>Total Companies</span>
+        <strong>{{ totalCompanies }}</strong>
+    </div>
+
+    <div>
+        <span>Total Experience</span>
+        <strong>{{ totalExperience }} Years</strong>
+    </div>
+
+    <button type="submit"
+            [disabled]="employeeForm.invalid">
+        Submit
+    </button>
+
+</form>
+
+<hr>

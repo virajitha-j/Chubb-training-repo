@@ -1,0 +1,33 @@
+<h2>Customer Address Management</h2>
+
+<form [formGroup]="customerForm">
+    <label > Customer Name: </label>
+    <input type="text" formControlName="name">
+    <br>
+    <br>
+    <label > Mobile Number: </label>
+    <input type="text" formControlName="number">
+    <h3>Customer Addresses</h3>
+    <div formArrayName="addresses">
+        @for(add of addresses.controls;track add){
+            <div>
+                <label> Address {{$index +1}} :</label>
+                <input type="text" [formControlName]="$index">
+                <button type="button" (click)="removeAddress($index)">Remove</button>
+
+            </div>
+            <br>
+        }
+        @empty{
+            <p>No address added</p>
+        }
+    </div>
+    <button type="button" (click)="addAddress()"  [disabled]="addresses.length >= 5">
+        Add Adress
+    </button>
+    <p>Total Addresses: {{addresses.length}} / 5</p>
+     <button type="submit"
+            [disabled]="customerForm.invalid">
+        Submit
+    </button>
+</form>

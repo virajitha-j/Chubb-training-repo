@@ -1,0 +1,127 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f3f4f8;
+    margin: 0;
+    padding: 20px;
+}
+
+h2 {
+    text-align: center;
+    color: #283e87;
+    margin-bottom: 25px;
+}
+
+form {
+    max-width: 750px;
+    margin: auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+label {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #444;
+}
+
+input {
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #283e87;
+}
+
+h3 {
+    color: #283e87;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    margin-top: 25px;
+}
+
+h4 {
+    margin-bottom: 12px;
+    color: #333;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+.field input {
+    width: 100%;
+}
+
+.two-columns {
+    display: flex;
+    gap: 20px;
+}
+
+.two-columns .field {
+    flex: 1;
+}
+
+button {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button[type="button"] {
+    background-color: #eee;
+    color: #333;
+    margin-bottom: 12px;
+}
+
+button[type="button"]:hover {
+    background-color: #ddd;
+}
+
+button[type="submit"] {
+    width: 100%;
+    background-color: #283e87;
+    color: white;
+    margin-top: 20px;
+}
+
+button[type="submit"]:hover {
+    background-color: #1d306d;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin-top: 25px;
+}
+
+@media (max-width: 550px) {
+    .two-columns {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    form {
+        padding: 15px;
+    }
+}
