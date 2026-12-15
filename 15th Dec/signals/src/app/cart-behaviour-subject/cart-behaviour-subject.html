@@ -1,0 +1,42 @@
+<h2>Shopping Cart</h2>
+
+<h3>Cart Count: {{ cartCount }}</h3>
+
+<button (click)="addProduct()">+ Add Product</button>
+<button (click)="removeProduct()" [disabled]="cartCount === 0">
+  - Remove Product
+</button>
+
+<hr>
+
+<h3>Subscribers</h3>
+
+<h4>Subscriber 1</h4>
+<p>Status: {{ subscriber1Active ? 'Subscribed' : 'Not Subscribed' }}</p>
+<p>Received Value: {{ subscriber1Value ?? 'No value yet' }}</p>
+
+<button (click)="subscribe1()" [disabled]="subscriber1Active">
+  Subscribe 1
+</button>
+
+<button (click)="unsubscribe1()" [disabled]="!subscriber1Active">
+  Unsubscribe 1
+</button>
+
+<hr>
+
+<h4>Subscriber 2</h4>
+<p>Status: {{ subscriber2Active ? 'Subscribed' : 'Not Subscribed' }}</p>
+<p>Received Value: {{ subscriber2Value ?? 'No value yet' }}</p>
+
+<button (click)="subscribe2()" [disabled]="subscriber2Active">
+  Subscribe 2
+</button>
+
+<button (click)="unsubscribe2()" [disabled]="!subscriber2Active">
+  Unsubscribe 2
+</button>
+
+<hr>
+
+<button (click)="resetDemo()">Reset Demo</button>

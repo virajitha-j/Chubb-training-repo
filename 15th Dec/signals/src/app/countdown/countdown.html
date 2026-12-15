@@ -1,0 +1,29 @@
+<p>countdown works!</p>
+
+<div class="timer-container">
+
+  <h2>Countdown Timer</h2>
+
+  <h1>
+    00:{{ timeLeft < 10 ? '0' + timeLeft : timeLeft }}
+  </h1>
+
+  <p>{{ status }}</p>
+
+  <div class="buttons">
+
+    <button (click)="startTimer()">
+      Start Timer
+    </button>
+
+    <button (click)="stopTimer()">
+      Stop Timer
+    </button>
+
+    <button (click)="resetTimer()">
+      Reset Timer
+    </button>
+
+  </div>
+
+</div>
