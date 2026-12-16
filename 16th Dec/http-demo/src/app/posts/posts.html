@@ -1,0 +1,62 @@
+<h2>Posts Management</h2>
+
+<button (click)="loadPosts()">Load Posts</button>
+
+<button (click)="addPost()">Add Post</button>
+
+<button (click)="getPost(1)">Get Post 1</button>
+
+<button (click)="getPost(999)">Get Invalid Post</button>
+
+<p style="color: green;">{{ message() }}</p>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>User Id</th>
+        <th>Id</th>
+        <th>Title</th>
+        <th>Body</th>
+    </tr>
+
+    @for (post of post(); track post.id) {
+
+        <tr>
+
+            <td>{{ post.userId }}</td>
+
+            <td>{{  post.id }}</td>
+
+            <td>{{ post.title }}</td>
+
+            <td>{{ post.body }}</td>
+
+            <td>
+
+                <button (click)="updatePost(post)"
+                        [disabled]="post.id > 10">
+                    Update
+                </button>
+
+                <button (click)="updateBody(post.id)"
+                        [disabled]="post.id > 10">
+                    Update Body
+                </button>
+
+                <button (click)="deletePost(post.id)">
+                    Delete
+                </button>
+
+            </td>
+
+        </tr>
+
+    } @empty {
+
+        <tr>
+            <td colspan="5">No users available</td>
+        </tr>
+
+    }
+
+</table>
