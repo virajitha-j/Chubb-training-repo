@@ -1,0 +1,30 @@
+
+<header>
+  <h1>IT Helpdesk Portal</h1>
+
+  <nav>
+    <a routerLink="/">Home</a>
+
+    @if (auth.isLoggedIn()) {
+      <a routerLink="/dashboard/tickets">Tickets</a>
+    }
+
+    @if (auth.isAdmin()) {
+      <a routerLink="/admin">Admin</a>
+      <a routerLink="/dashboard/summary">Summary</a>
+    }
+
+    @if (!auth.isLoggedIn()) {
+      <a routerLink="/login">Login</a>
+    }
+
+    @if (auth.isLoggedIn()) {
+      <span>Welcome, {{ auth.currentUser()?.username }}</span>
+      <button (click)="logout()">Logout</button>
+    }
+  </nav>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>

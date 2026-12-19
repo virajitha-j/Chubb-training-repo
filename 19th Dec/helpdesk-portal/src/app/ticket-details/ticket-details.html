@@ -1,0 +1,35 @@
+
+@if (ticket) {
+
+  <h2>Ticket Details</h2>
+
+  <p><strong>Ticket ID:</strong> {{ ticket.id }}</p>
+
+  <p><strong>Issue:</strong> {{ ticket.title }}</p>
+
+  <p><strong>Description:</strong> {{ ticket.description }}</p>
+
+  <p><strong>Department:</strong> {{ ticket.department }}</p>
+
+  <p><strong>Priority:</strong> {{ ticket.priority }}</p>
+
+  <p><strong>Created By:</strong> {{ ticket.createdBy }}</p>
+
+  <p><strong>Created At:</strong> {{ ticket.createdAt }}</p>
+
+  <p><strong>Status:</strong> {{ ticket.status }}</p>
+
+  @if (ticket.status === 'Open') {
+    <button (click)="resolveTicket()">Resolve Ticket</button>
+  } @else {
+    <p>Ticket has already been resolved.</p>
+  }
+
+  <br><br>
+
+  <button (click)="goBack()">Back to Tickets</button>
+
+} @else {
+  <h2>Ticket not found</h2>
+  <button (click)="goBack()">Back</button>
+}
