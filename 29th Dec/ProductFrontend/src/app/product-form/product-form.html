@@ -1,0 +1,57 @@
+<h2>Add Product</h2>
+
+<form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+
+  <label>Title:</label>
+  <input type="text" formControlName="title">
+
+  @if (productForm.get('title')?.touched && productForm.get('title')?.invalid) {
+    <p>Title is required.</p>
+  }
+
+  <br><br>
+
+  <label>Description:</label>
+  <textarea formControlName="description"></textarea>
+
+  <br><br>
+
+  <label>Category:</label>
+  <input type="text" formControlName="category">
+
+  @if (productForm.get('category')?.touched && productForm.get('category')?.invalid) {
+    <p>Category is required.</p>
+  }
+
+  <br><br>
+
+  <label>Price:</label>
+  <input type="number" formControlName="price">
+
+  @if (productForm.get('price')?.touched && productForm.get('price')?.invalid) {
+    <p>Price must be greater than 0.</p>
+  }
+
+  <br><br>
+
+  <label>Stock:</label>
+  <input type="number" formControlName="stock">
+
+  @if (productForm.get('stock')?.touched && productForm.get('stock')?.invalid) {
+    <p>Stock cannot be negative.</p>
+  }
+
+  <br><br>
+
+  <label>Thumbnail URL:</label>
+  <input type="text" formControlName="thumbnail">
+
+  @if (productForm.get('thumbnail')?.touched && productForm.get('thumbnail')?.invalid) {
+    <p>Please enter a valid thumbnail URL.</p>
+  }
+
+  <br><br>
+
+  <button type="submit">Add Product</button>
+
+</form>
